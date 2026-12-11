@@ -29,7 +29,7 @@ Ronin Engine is in its early development stages.
 
 Current focus:
 - [x] Create an OpenGL context.
-- [ ] Render the first triangle.
+- [x] Render the first triangle.
 - [ ] Implement a basic rendering system.
 - [ ] Develop engine architecture.
 - [ ] Explore resource management.
