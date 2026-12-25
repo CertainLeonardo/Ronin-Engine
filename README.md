@@ -21,7 +21,7 @@ The project focuses on learning and implementing the fundamentals of game engine
 | GLFW | Window and input management |
 | GLAD | OpenGL function loading |
 | Clang | C++ compiler |
-| GNU Make | Build system |
+| CMake | Build system Generator |
 
 ## Current Development
 
