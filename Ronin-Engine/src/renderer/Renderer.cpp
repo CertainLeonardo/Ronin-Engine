@@ -3,61 +3,71 @@
 #include "glad/gl.h"
 #include <memory>
 
-std::unique_ptr<Shader> shader; // Unique pointer to Shader object
+// Create a Shader object with automatic memory management
+std::unique_ptr<Shader> shader;
 
- // Create Vertex Buffer Object (VBO) and Vertex Array Object (VAO)
+// OpenGL buffer and array object IDs
 unsigned int VBO, VAO;
 
-int initTriangle(); // Function to initialize triangle data
+// Function to initialize the triangle's vertex data
+int initTriangle();
 
 void Renderer::init()
 {
+    // Create and load the vertex and fragment shaders
     shader = std::make_unique<Shader>(
         "assets/shaders/triangle.vert",
         "assets/shaders/triangle.frag"
     );
 
+    // Set up the triangle's vertex data and buffers
     initTriangle();
 }
 
 int initTriangle()
 {
+    // Define the position of each triangle vertex
     float vertices[] = 
     {
         // vertex 1
-        -0.5f, -0.5f, 0.10f,
+        -0.5f, -0.5f, 0.0f,
+
         // vertex 2
         0.5f, -0.5f, 0.0f,
+
         // vertex 3
         0.0f, 0.5f, 0.0f
     };
 
+    // Generate a Vertex Array Object (VAO) and Vertex Buffer Object (VBO)
     glGenVertexArrays(1, &VAO);
     glGenBuffers(1, &VBO);
 
-    // Bind VAO
+    // Bind the VAO to store the vertex attribute configuration
     glBindVertexArray(VAO);
 
-    // Bind VBO and copy vertex data to buffer
+    // Bind the VBO as the current vertex data buffer
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
 
-    // upload vertex data to GPU
+    // Upload the vertex data from the CPU to the GPU
     glBufferData(
-        GL_ARRAY_BUFFER, 
-        sizeof(vertices), 
-        vertices, 
-        GL_STATIC_DRAW
+        GL_ARRAY_BUFFER,    // Buffer type to update
+        sizeof(vertices),   // Size of the data in bytes
+        vertices,           // Pointer to the vertex data
+        GL_STATIC_DRAW      // Data usage hint: modified once, used many times
     );
 
-    // Describe vertex data
+    // Describe how the vertex position data is arranged in the buffer
     glVertexAttribPointer(
-        0, 
-        3, 
-        GL_FLOAT, 
-        GL_FALSE, 
-        3 * sizeof(float), 
-        (void*)0
+        0,                  // Vertex attribute location
+        3,                  // Number of components per vertex (x, y, z)
+        GL_FLOAT,           // Data type of each component   
+        GL_FALSE,           // Do not normalize the data
+        3 * sizeof(float),  // Distance between consecutive vertices
+        (void*)0            // Offset to the first component
     );
+
+    // Enable vertex attribute location 0
     glEnableVertexAttribArray(0);
 
     return 0;
@@ -65,8 +75,12 @@ int initTriangle()
 
 void Renderer::renderTriangle()
 {
-    glUseProgram(shader->ID); // Use the shader program
-    glBindVertexArray(VAO); // Bind the VAO for the triangle
+    // Activate the shader program
+    glUseProgram(shader->ID);
 
-    glDrawArrays(GL_TRIANGLES, 0, 3); // Draw the triangle
+    // Bind the VAO containing the triangle's vertex configuration
+    glBindVertexArray(VAO);
+
+    // Draw three vertices as a single triangle
+    glDrawArrays(GL_TRIANGLES, 0, 3);
 }
