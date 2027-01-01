@@ -49,6 +49,17 @@ add_executable(RoninEngine
     ${C_SOURCES}
 )
 
+# ==========================================
+# Asset Copying
+# ==========================================
+
+file(COPY "${CMAKE_SOURCE_DIR}/assets"
+     DESTINATION "${CMAKE_SOURCE_DIR}/bin")
+
+set_target_properties(RoninEngine PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/bin"
+)
+
 set_target_properties(RoninEngine PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/bin"
 )
